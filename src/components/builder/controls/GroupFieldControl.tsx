@@ -1,3 +1,4 @@
+import React from "react";
 import type { GroupField } from "../../../utils/schema";
 import FieldEditor from "../FieldEditor";
 import "./GroupFieldControl.css";
@@ -10,7 +11,7 @@ interface Props {
   onMoveDown: () => void;
 }
 
-export default function GroupFieldControl({
+export default React.memo(function GroupFieldControl({
   field,
   onUpdate,
   onDelete,
@@ -41,4 +42,4 @@ export default function GroupFieldControl({
       </div>
     </div>
   );
-}
+});

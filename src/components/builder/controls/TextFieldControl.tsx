@@ -1,3 +1,4 @@
+import React from "react";
 import type { TextField } from "../../../utils/schema";
 import "./FieldControl.css";
 
@@ -9,7 +10,7 @@ interface Props {
   onMoveDown: () => void;
 }
 
-export default function TextFieldControl({
+export default React.memo(function TextFieldControl({
   field,
   onUpdate,
   onDelete,
@@ -46,4 +47,4 @@ export default function TextFieldControl({
       </div>
     </div>
   );
-}
+});

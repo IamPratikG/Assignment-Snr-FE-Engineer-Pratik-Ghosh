@@ -9,6 +9,7 @@ import TextFieldControl from "./controls/TextFieldControl";
 import NumberFieldControl from "./controls/NumberFieldControl";
 import GroupFieldControl from "./controls/GroupFieldControl";
 import "./FieldEditor.css";
+import { useCallback } from "react";
 
 interface Props {
   fields: Field[];
@@ -16,36 +17,48 @@ interface Props {
 }
 
 export default function FieldEditor({ fields, onChange }: Props) {
-  const update = (index: number, field: Field) => {
-    const next = [...fields];
-    next[index] = field;
-    onChange(next);
-  };
+  const update = useCallback(
+    (index: number, field: Field) => {
+      const next = [...fields];
+      next[index] = field;
+      onChange(next);
+    },
+    [fields, onChange]
+  );
 
-  const remove = (index: number) => {
-    onChange(fields.filter((_, i) => i !== index));
-  };
+  const remove = useCallback(
+    (index: number) => {
+      onChange(fields.filter((_, i) => i !== index));
+    },
+    [fields, onChange]
+  );
 
-  const move = (index: number, dir: -1 | 1) => {
-    const target = index + dir;
-    if (target < 0 || target >= fields.length) return;
-    const next = [...fields];
-    [next[index], next[target]] = [next[target], next[index]];
-    onChange(next);
-  };
+  const move = useCallback(
+    (index: number, dir: -1 | 1) => {
+      const target = index + dir;
+      if (target < 0 || target >= fields.length) return;
+      const next = [...fields];
+      [next[index], next[target]] = [next[target], next[index]];
+      onChange(next);
+    },
+    [fields, onChange]
+  );
 
-  const add = (type: FieldType) => {
-    onChange([
-      ...fields,
-      {
-        id: crypto.randomUUID(),
-        type,
-        label: "",
-        required: false,
-        ...(type === "group" ? { children: [] } : {}),
-      } as Field,
-    ]);
-  };
+  const add = useCallback(
+    (type: FieldType) => {
+      onChange([
+        ...fields,
+        {
+          id: crypto.randomUUID(),
+          type,
+          label: "",
+          required: false,
+          ...(type === "group" ? { children: [] } : {}),
+        } as Field,
+      ]);
+    },
+    [fields, onChange]
+  );
 
   return (
     <div className="field-editor">

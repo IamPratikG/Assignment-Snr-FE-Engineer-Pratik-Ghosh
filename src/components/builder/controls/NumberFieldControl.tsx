@@ -1,3 +1,4 @@
+import React from "react";
 import type { NumberField } from "../../../utils/schema";
 import "./FieldControl.css";
 
@@ -9,7 +10,7 @@ interface Props {
   onMoveDown: () => void;
 }
 
-export default function NumberFieldControl({
+export default React.memo(function NumberFieldControl({
   field,
   onUpdate,
   onDelete,
@@ -70,4 +71,4 @@ export default function NumberFieldControl({
       </div>
     </div>
   );
-}
+});
