@@ -1,0 +1,32 @@
+textarea {
+  font-family: monospace;
+}
+
+.json-editor textarea {
+  width: 100%;
+  font-family: monospace;
+  padding: 8px;
+}
+
+.json-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.json-success {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #e6fffa;
+  border: 1px solid #38b2ac;
+  color: #065f5b;
+}
+
+.json-error {
+  color: red;
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #fff5f5;
+  border: 1px solid #e53e3e;
+  color: #742a2a;
+}

@@ -1,0 +1,36 @@
+.field-card {
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.field-card input[type="text"],
+.field-card input[type="number"] {
+  margin-bottom: 8px;
+}
+
+.control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.control-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-right {
+  display: flex;
+  gap: 6px;
+}
+
+.required {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}

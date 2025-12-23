@@ -1,0 +1,23 @@
+.group-card {
+  border: 2px dashed #bbb;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #fafafa;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.group-header input {
+  flex: 1;
+  margin-right: 12px;
+}
+
+.group-children {
+  padding-left: 12px;
+  border-left: 3px solid #ddd;
+}

@@ -1,0 +1,39 @@
+.preview-field {
+  margin-bottom: 16px;
+}
+
+.preview-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.preview-group {
+  border: 2px solid #ddd;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.preview-group legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.required {
+  color: red;
+  margin-left: 4px;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.success {
+  background: #e6fffa;
+  border: 1px solid #38b2ac;
+  padding: 8px;
+  margin-bottom: 12px;
+  color: #065f46;
+}
